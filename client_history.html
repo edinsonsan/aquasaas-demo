@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AquaSaas - Customer Detail &amp; History</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-container": "#00a572",
+                        "on-tertiary-fixed-variant": "#2f2ebe",
+                        "surface-container-lowest": "#070d1f",
+                        "on-tertiary-container": "#f1eeff",
+                        "primary-fixed-dim": "#b4c5ff",
+                        "on-error-container": "#ffdad6",
+                        "error-container": "#93000a",
+                        "on-secondary-fixed-variant": "#005236",
+                        "surface-bright": "#33394c",
+                        "outline": "#8d90a0",
+                        "outline-variant": "#434655",
+                        "background": "#0c1324",
+                        "tertiary-fixed": "#e1e0ff",
+                        "on-secondary": "#003824",
+                        "on-surface-variant": "#c3c6d7",
+                        "on-primary-fixed": "#00174b",
+                        "surface-container-low": "#151b2d",
+                        "tertiary": "#c0c1ff",
+                        "secondary-fixed-dim": "#4edea3",
+                        "on-background": "#dce1fb",
+                        "surface-container-high": "#23293c",
+                        "surface-container": "#191f31",
+                        "on-secondary-container": "#00311f",
+                        "tertiary-container": "#585be6",
+                        "surface-dim": "#0c1324",
+                        "on-error": "#690005",
+                        "tertiary-fixed-dim": "#c0c1ff",
+                        "error": "#ffb4ab",
+                        "on-tertiary": "#1000a9",
+                        "on-surface": "#dce1fb",
+                        "on-primary-fixed-variant": "#003ea8",
+                        "secondary": "#4edea3",
+                        "on-tertiary-fixed": "#07006c",
+                        "inverse-primary": "#0053db",
+                        "inverse-surface": "#dce1fb",
+                        "on-secondary-fixed": "#002113",
+                        "secondary-fixed": "#6ffbbe",
+                        "primary-fixed": "#dbe1ff",
+                        "on-primary-container": "#eeefff",
+                        "surface-tint": "#b4c5ff",
+                        "primary-container": "#2563eb",
+                        "surface-variant": "#2e3447",
+                        "surface": "#0c1324",
+                        "inverse-on-surface": "#2a3043",
+                        "surface-container-highest": "#2e3447",
+                        "primary": "#b4c5ff",
+                        "on-primary": "#002a78"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xs": "8px",
+                        "gutter": "24px",
+                        "sm": "16px",
+                        "lg": "32px",
+                        "container-max": "1440px",
+                        "base": "4px",
+                        "xl": "48px",
+                        "md": "24px"
+                    },
+                    "fontFamily": {
+                        "body-sm": ["Inter"],
+                        "body-md": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "numeric-data": ["JetBrains Mono"],
+                        "headline-lg-mobile": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label-caps": ["JetBrains Mono"],
+                        "headline-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "numeric-data": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+    <script src="shared-state.js"></script>
+</head>
+<body class="bg-background text-on-surface font-body-md antialiased overflow-hidden selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopNavBar -->
+<header class="bg-surface-dim/80 dark:bg-surface-dim/80 backdrop-blur-md docked full-width top-0 z-40 border-b border-outline-variant dark:border-outline-variant flat no shadows flex justify-between items-center h-16 px-md ml-[280px] w-[calc(100%-280px)] fixed">
+<div class="flex items-center gap-gutter">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant font-body-sm">search</span>
+<input class="bg-surface-container-lowest border border-outline-variant rounded-lg py-2 pl-10 pr-4 text-body-sm text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-colors w-64" placeholder="Search AquaSaas..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-sm">
+<!-- Interactive Notification Bell wrapper -->
+<div class="relative">
+<button id="btn-notifications" class="p-2 text-on-surface-variant hover:text-on-surface hover:bg-surface-container rounded-full transition-colors relative">
+<span class="material-symbols-outlined">notifications</span>
+<span id="notif-badge" class="absolute top-2 right-2 w-2 h-2 bg-secondary rounded-full"></span>
+</button>
+<!-- Notification Dropdown -->
+<div id="dropdown-notifications" class="hidden absolute right-0 mt-2 w-80 bg-surface-container-high border border-outline-variant rounded-xl shadow-xl z-50 p-4 space-y-3">
+<div class="flex justify-between items-center border-b border-outline-variant pb-2">
+<h4 class="font-bold text-on-surface text-sm">Notificaciones de Ruta</h4>
+<button id="btn-clear-notif" class="text-xs text-primary hover:underline">Limpiar</button>
+</div>
+<div id="notif-list" class="space-y-3 max-h-60 overflow-y-auto">
+<!-- Dynamic notifications go here -->
+</div>
+</div>
+</div>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-outline-variant">
+<img alt="User avatar" class="w-full h-full object-cover" data-alt="A professional headshot of a person looking forward, suitable for a corporate avatar in a SaaS application. The lighting should be studio-quality, clear, and modern. The background should be a neutral, unobtrusive gradient to fit a sleek dark mode interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCoQhErkDUXfdTgELhf0F0zElC7XYRf3ueD7Tgek7Bfboh86L4lFaLAznP1SchOQUzkyIM8gitwzZ-8WS5OUq0mBpOI5bngVA0p8eRTh4pBOGxOezxIjJ-BsgKnBH3NXWpR1LeeBLqJACp8h2xlN4nMMBGO2FRYNdu75gxTIaNyWj15P6UnNKkbH5_j70OlAHvDpFE4eVlK3p1kvo1ypDrT1T9Mso8DCz9fQU5SwFe194djG3kb8xsoShO_vLmJZJ197ozeszps_r3V"/>
+</div>
+</div>
+</header>
+<!-- SideNavBar -->
+<nav class="bg-surface-container-lowest dark:bg-surface-container-lowest text-primary dark:text-primary font-body-md text-body-md fixed left-0 top-0 h-full w-[280px] border-r border-outline-variant dark:border-outline-variant flat no shadows flex flex-col h-full p-md gap-base z-50">
+<div class="mb-lg flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-gradient-to-br from-primary-container to-tertiary-container flex items-center justify-center text-on-primary-container font-headline-md">
+                A
+            </div>
+<div>
+<h1 class="font-headline-md text-headline-md font-bold text-primary dark:text-primary leading-none">AquaSaas</h1>
+<p class="text-body-sm text-on-surface-variant mt-1">Water Infrastructure</p>
+</div>
+</div>
+<div class="flex-grow space-y-2">
+<!-- Dashboard -->
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container dark:hover:bg-surface-container hover:text-on-surface dark:hover:text-on-surface transition-colors duration-200 ease-in-out rounded-lg group" href="index.html">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-on-surface transition-colors" style="font-variation-settings: 'FILL' 0;">dashboard</span>
+<span>Dashboard</span>
+</a>
+<!-- Clients (Active) -->
+<a class="flex items-center gap-3 px-4 py-3 bg-surface-container-highest dark:bg-surface-container-highest text-primary dark:text-primary rounded-lg transition-colors duration-200 ease-in-out animate-pulse-once" href="clientes.html">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">groups</span>
+<span class="font-medium">Clients</span>
+</a>
+<!-- Deliveries -->
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container dark:hover:bg-surface-container hover:text-on-surface dark:hover:text-on-surface transition-colors duration-200 ease-in-out rounded-lg group" href="despachos.html">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-on-surface transition-colors" style="font-variation-settings: 'FILL' 0;">local_shipping</span>
+<span>Deliveries</span>
+</a>
+<!-- Expenses -->
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container dark:hover:bg-surface-container hover:text-on-surface dark:hover:text-on-surface transition-colors duration-200 ease-in-out rounded-lg group" href="gastos.html">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-on-surface transition-colors" style="font-variation-settings: 'FILL' 0;">payments</span>
+<span>Expenses</span>
+</a>
+</div>
+<div class="mt-auto border-t border-outline-variant pt-4">
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container dark:hover:bg-surface-container hover:text-on-surface dark:hover:text-on-surface transition-colors duration-200 ease-in-out rounded-lg group" href="#">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-on-surface transition-colors" style="font-variation-settings: 'FILL' 0;">settings</span>
+<span>Settings</span>
+</a>
+</div>
+</nav>
+<!-- Main Content -->
+<main class="ml-[280px] pt-16 min-h-screen bg-background overflow-y-auto">
+<div class="max-w-container-max mx-auto p-lg flex flex-col gap-lg">
+<!-- Breadcrumbs / Back -->
+<div class="flex items-center gap-2 text-on-surface-variant font-body-sm">
+<a class="hover:text-primary transition-colors flex items-center gap-1" href="clientes.html">
+<span class="material-symbols-outlined text-[16px]">arrow_back</span>
+                    Volver a Clientes
+                </a>
+<span>/</span>
+<span class="text-on-surface">Detalle de Cliente</span>
+</div>
+<!-- Profile Header Card (Glass/Bento style) -->
+<section class="bg-surface-container border border-outline-variant rounded-xl p-md flex flex-col md:flex-row md:items-center justify-between gap-md relative overflow-hidden">
+<!-- Decorative background element -->
+<div class="absolute top-0 right-0 w-64 h-64 bg-primary-container/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/4 pointer-events-none"></div>
+<div class="flex items-center gap-md z-10">
+<div class="w-16 h-16 rounded-full bg-surface-container-highest border border-outline-variant flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-display-lg text-primary" style="font-variation-settings: 'FILL' 1;">person</span>
+</div>
+<div>
+<h2 id="client-detail-name" class="font-headline-lg text-headline-lg text-on-surface m-0">Cargando...</h2>
+<p class="font-body-md text-body-md text-on-surface-variant flex items-center gap-1 mt-1">
+<span class="material-symbols-outlined text-[16px]">location_on</span>
+<span id="client-detail-address">Cargando...</span>
+</p>
+<p class="text-xs text-primary mt-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">call</span>
+<span id="client-detail-phone">Cargando...</span>
+</p>
+</div>
+</div>
+<div class="flex flex-col sm:flex-row gap-gutter items-start sm:items-center z-10">
+<!-- Metrics -->
+<div class="flex gap-gutter">
+<div class="flex flex-col bg-surface-container-lowest/50 border border-outline-variant/50 rounded-lg p-3">
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider mb-1">Deuda Actual</span>
+<span id="client-detail-debt" class="font-numeric-data text-[24px] font-semibold text-rose-500">S/ 0.00</span>
+</div>
+<div class="flex flex-col bg-surface-container-lowest/50 border border-outline-variant/50 rounded-lg p-3">
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider mb-1">Bidones Retenidos</span>
+<span id="client-detail-stock" class="font-numeric-data text-[24px] font-semibold text-amber-500">0</span>
+</div>
+</div>
+<!-- Action -->
+<button id="btn-export-client" class="bg-surface-container-highest hover:bg-surface-bright border border-outline-variant text-on-surface font-body-md text-body-md px-4 py-2 rounded-lg flex items-center gap-2 transition-all duration-200">
+<span class="material-symbols-outlined text-secondary-container" style="font-variation-settings: 'FILL' 1;">download</span>
+                        Exportar Historial
+                    </button>
+</div>
+</section>
+<!-- Digital Ledger (Transactions Table) -->
+<section class="flex flex-col gap-sm">
+<h3 class="font-headline-md text-headline-md text-on-surface m-0">Historial de Transacciones y Envases</h3>
+<div class="bg-surface-container border border-outline-variant rounded-xl overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse min-w-[800px]">
+<thead>
+<tr class="bg-surface-container-lowest border-b border-outline-variant">
+<th class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider w-[15%]">Fecha</th>
+<th class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider w-[15%]">Acción</th>
+<th class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider w-[35%]">Detalle</th>
+<th class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider w-[15%]">Monto</th>
+<th class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider w-[20%]">Saldo de Envases</th>
+</tr>
+</thead>
+<tbody id="client-history-tbody" class="font-body-md text-body-md text-on-surface divide-y divide-outline-variant/50">
+<!-- Will be rendered dynamically -->
+</tbody>
+</table>
+</div>
+</div>
+</section>
+</div>
+</main>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    const activeClientId = window.AquaState.getSelectedClientId();
+    const clients = window.AquaState.getClients();
+    const client = clients.find(c => c.id == activeClientId);
+
+    if (!client) {
+        alert("Cliente no encontrado, redirigiendo...");
+        window.location.href = "clientes.html";
+        return;
+    }
+
+    // Bind profile details
+    document.getElementById("client-detail-name").textContent = client.nombre;
+    document.getElementById("client-detail-address").textContent = client.direccion;
+    document.getElementById("client-detail-phone").textContent = client.celular || "Sin celular registrado";
+    
+    const debtVal = parseFloat(client.deuda) || 0;
+    const stockVal = parseInt(client.stock) || 0;
+    
+    document.getElementById("client-detail-debt").textContent = "S/ " + debtVal.toFixed(2);
+    document.getElementById("client-detail-stock").textContent = stockVal;
+
+    // Render transactions list
+    const tbody = document.getElementById("client-history-tbody");
+    const transactions = window.AquaState.getTransactions(client.id);
+
+    if (transactions.length === 0) {
+        // Generate simulated initial history for demonstration if none exist
+        if (debtVal > 0 || stockVal > 0) {
+            tbody.innerHTML = `
+                <tr class="hover:bg-surface-container-highest/50 transition-colors">
+                    <td class="py-4 px-4 font-numeric-data">Hoy (Inicial)</td>
+                    <td class="py-4 px-4">
+                        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-bright border border-outline-variant text-on-surface text-body-sm font-medium">
+                            Saldo Inicial
+                        </span>
+                    </td>
+                    <td class="py-4 px-4 text-on-surface-variant">Apertura de cuenta en el sistema</td>
+                    <td class="py-4 px-4 font-numeric-data text-rose-400">S/ ${debtVal.toFixed(2)}</td>
+                    <td class="py-4 px-4 font-numeric-data text-amber-500">+${stockVal} Bidones prestados</td>
+                </tr>
+            `;
+        } else {
+            tbody.innerHTML = `
+                <tr>
+                    <td colspan="5" class="py-8 px-4 text-center text-on-surface-variant">No hay transacciones registradas para este cliente yet.</td>
+                </tr>
+            `;
+        }
+    } else {
+        tbody.innerHTML = transactions.map(t => {
+            let actionBadge = "";
+            if (t.accion === "Entrega") {
+                actionBadge = `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-primary-container/10 border border-primary-container/20 text-primary-fixed-dim text-body-sm font-medium"><span class="material-symbols-outlined text-[14px]">local_shipping</span>Entrega</span>`;
+            } else if (t.accion === "Abono") {
+                actionBadge = `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-secondary-container/10 border border-secondary-container/20 text-secondary-fixed-dim text-body-sm font-medium"><span class="material-symbols-outlined text-[14px]">payments</span>Abono</span>`;
+            } else if (t.accion === "Devolución") {
+                actionBadge = `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-bright border border-outline-variant text-on-surface text-body-sm font-medium"><span class="material-symbols-outlined text-[14px]">undo</span>Devolución</span>`;
+            } else {
+                actionBadge = `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-bright border border-outline-variant text-on-surface text-body-sm font-medium">${t.accion}</span>`;
+            }
+
+            let amtStyle = "text-on-surface-variant";
+            if (t.tipoMonto === "Deuda") amtStyle = "text-rose-400";
+            if (t.tipoMonto === "Ingreso") amtStyle = "text-secondary-fixed font-bold";
+
+            let envStyle = "text-on-surface-variant";
+            if (t.tipoEnvases === "danger") envStyle = "text-amber-500";
+            if (t.tipoEnvases === "success") envStyle = "text-secondary-fixed";
+
+            return `
+                <tr class="hover:bg-surface-container-highest/50 transition-colors group">
+                    <td class="py-4 px-4 font-numeric-data">${t.fecha}</td>
+                    <td class="py-4 px-4">${actionBadge}</td>
+                    <td class="py-4 px-4 text-on-surface-variant">${t.detalle}</td>
+                    <td class="py-4 px-4 font-numeric-data">
+                        <div class="${amtStyle}">S/ ${parseFloat(t.monto).toFixed(2)}</div>
+                    </td>
+                    <td class="py-4 px-4 font-numeric-data">
+                        <div class="${envStyle}">${t.envases}</div>
+                    </td>
+                </tr>
+            `;
+        }).join('');
+    }
+
+    // Export Action
+    document.getElementById("btn-export-client").addEventListener("click", function() {
+        alert("Simulación: Descargando PDF del historial de " + client.nombre + "...");
+    });
+
+    // 3. Notifications Dropdown
+    const btnNotif = document.getElementById("btn-notifications");
+    const dropdownNotif = document.getElementById("dropdown-notifications");
+    const notifList = document.getElementById("notif-list");
+    const notifBadge = document.getElementById("notif-badge");
+    const btnClearNotif = document.getElementById("btn-clear-notif");
+
+    if (btnNotif && dropdownNotif) {
+        btnNotif.addEventListener("click", function(e) {
+            e.stopPropagation();
+            dropdownNotif.classList.toggle("hidden");
+        });
+
+        document.addEventListener("click", function() {
+            dropdownNotif.classList.add("hidden");
+        });
+
+        dropdownNotif.addEventListener("click", function(e) {
+            e.stopPropagation();
+        });
+    }
+
+    function renderNotifications() {
+        const list = window.AquaState.getNotifications();
+        if (notifBadge) {
+            notifBadge.style.display = list.length > 0 ? "block" : "none";
+        }
+        if (notifList) {
+            if (list.length === 0) {
+                notifList.innerHTML = `<p class="text-xs text-on-surface-variant text-center py-4">No hay notificaciones nuevas</p>`;
+            } else {
+                notifList.innerHTML = list.map(n => `
+                    <div class="p-2.5 bg-surface-container rounded-lg border border-outline-variant/30 space-y-1">
+                        <p class="text-xs text-on-surface font-medium">${n.text}</p>
+                        <p class="text-[10px] text-on-surface-variant text-right">${n.time}</p>
+                    </div>
+                `).join('');
+            }
+        }
+    }
+
+    if (btnClearNotif) {
+        btnClearNotif.addEventListener("click", function() {
+            localStorage.setItem("aquasaas_notifications", JSON.stringify([]));
+            renderNotifications();
+        });
+    }
+
+    renderNotifications();
+
+    window.addEventListener('aquasaas_notification_added', function() {
+        renderNotifications();
+    });
+});
+</script>
+</body></html>

@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AquaSaas - Resumen Operativo</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "outline": "#8d90a0",
+                        "on-primary-fixed": "#00174b",
+                        "surface-container": "#191f31",
+                        "tertiary": "#c0c1ff",
+                        "surface-bright": "#33394c",
+                        "secondary-fixed": "#6ffbbe",
+                        "surface-tint": "#b4c5ff",
+                        "surface-container-lowest": "#070d1f",
+                        "outline-variant": "#434655",
+                        "inverse-on-surface": "#2a3043",
+                        "on-tertiary-container": "#f1eeff",
+                        "on-tertiary": "#1000a9",
+                        "inverse-primary": "#0053db",
+                        "tertiary-container": "#585be6",
+                        "on-tertiary-fixed": "#07006c",
+                        "surface-dim": "#0c1324",
+                        "primary-fixed-dim": "#b4c5ff",
+                        "on-tertiary-fixed-variant": "#2f2ebe",
+                        "on-secondary-fixed": "#002113",
+                        "secondary-fixed-dim": "#4edea3",
+                        "primary-fixed": "#dbe1ff",
+                        "on-surface-variant": "#c3c6d7",
+                        "secondary": "#4edea3",
+                        "secondary-container": "#00a572",
+                        "surface-container-highest": "#2e3447",
+                        "surface-container-high": "#23293c",
+                        "surface": "#0c1324",
+                        "primary": "#b4c5ff",
+                        "tertiary-fixed-dim": "#c0c1ff",
+                        "on-surface": "#dce1fb",
+                        "on-primary": "#002a78",
+                        "on-secondary-fixed-variant": "#005236",
+                        "inverse-surface": "#dce1fb",
+                        "surface-variant": "#2e3447",
+                        "error": "#ffb4ab",
+                        "error-container": "#93000a",
+                        "on-background": "#dce1fb",
+                        "on-primary-fixed-variant": "#003ea8",
+                        "background": "#0c1324",
+                        "on-secondary-container": "#00311f",
+                        "on-error": "#690005",
+                        "on-primary-container": "#eeefff",
+                        "tertiary-fixed": "#e1e0ff",
+                        "surface-container-low": "#151b2d",
+                        "on-secondary": "#003824",
+                        "primary-container": "#2563eb",
+                        "on-error-container": "#ffdad6"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "sm": "16px",
+                        "xs": "8px",
+                        "xl": "48px",
+                        "lg": "32px",
+                        "container-max": "1440px",
+                        "gutter": "24px",
+                        "md": "24px",
+                        "base": "4px"
+                    },
+                    "fontFamily": {
+                        "body-sm": ["Inter"],
+                        "numeric-data": ["JetBrains Mono"],
+                        "headline-lg-mobile": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "label-caps": ["JetBrains Mono"],
+                        "body-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "display-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "numeric-data": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+                    }
+                },
+            },
+        }
+    </script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="shared-state.js"></script>
+<style>
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0; }
+        .filled-icon { font-variation-settings: 'FILL' 1; }
+        
+        /* Slide up animation for confirmation sheet */
+        @keyframes slideUp {
+            from { transform: translateY(100%); }
+            to { transform: translateY(0); }
+        }
+        .animate-slide-up {
+            animation: slideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* Scale up check icon */
+        @keyframes scaleUp {
+            0% { transform: scale(0.6); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .animate-scale-up {
+            animation: scaleUp 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md h-screen w-full overflow-hidden flex selection:bg-primary selection:text-on-primary">
+
+<!-- SideNavBar -->
+<nav id="side-nav" class="hidden md:flex bg-surface-container-lowest border-r border-outline-variant fixed left-0 top-0 h-full w-[280px] z-50">
+<div class="flex flex-col h-full p-md gap-base w-full">
+<!-- Header Brand -->
+<div class="flex items-center gap-sm mb-lg px-2">
+<div class="w-10 h-10 rounded-lg bg-primary-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-on-primary-container">water_drop</span>
+</div>
+<div>
+<h1 class="font-headline-md text-headline-md font-bold text-primary tracking-tight">AquaSaas</h1>
+<p class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider">Water Infrastructure</p>
+</div>
+</div>
+<!-- Navigation Links -->
+<div class="flex flex-col gap-2 flex-grow">
+<!-- Dashboard -->
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container hover:text-on-surface rounded-lg transition-colors duration-200 ease-in-out" href="index.html">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-body-md text-body-md">Dashboard</span>
+</a>
+<!-- Clients -->
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container hover:text-on-surface rounded-lg transition-colors duration-200 ease-in-out" href="clientes.html">
+<span class="material-symbols-outlined">groups</span>
+<span class="font-body-md text-body-md">Clients</span>
+</a>
+<!-- Deliveries (Active) -->
+<a class="flex items-center gap-3 px-4 py-3 bg-surface-container-highest text-primary rounded-lg transition-colors duration-200 ease-in-out text-primary" href="despachos.html">
+<span class="material-symbols-outlined filled-icon">local_shipping</span>
+<span class="font-body-md text-body-md font-bold">Deliveries</span>
+</a>
+<!-- Expenses -->
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container hover:text-on-surface rounded-lg transition-colors duration-200 ease-in-out" href="gastos.html">
+<span class="material-symbols-outlined">payments</span>
+<span class="font-body-md text-body-md">Expenses</span>
+</a>
+</div>
+<!-- Settings (Bottom) -->
+<div class="mt-auto">
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container hover:text-on-surface rounded-lg transition-colors duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-body-md text-body-md">Settings</span>
+</a>
+</div>
+</div>
+</nav>
+
+<!-- Main Content Wrapper -->
+<div id="main-wrapper" class="flex-1 flex flex-col md:ml-[280px] w-full md:w-[calc(100%-280px)] h-full transition-all duration-300">
+<!-- TopNavBar -->
+<header id="top-nav" class="bg-surface-dim/80 backdrop-blur-md border-b border-outline-variant docked full-width top-0 z-40 sticky">
+<div class="flex justify-between items-center h-16 px-md w-full">
+<!-- Search on Left -->
+<div class="flex-1 max-w-md">
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant group-focus-within:text-primary transition-colors">search</span>
+<input class="w-full bg-surface-container-low border border-outline-variant rounded-full py-2 pl-10 pr-4 text-body-sm font-body-sm text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all" placeholder="Search orders, clients..." type="text"/>
+</div>
+</div>
+<!-- Trailing Actions & Profile -->
+<div class="flex items-center gap-sm">
+<!-- Interactive Notification Bell wrapper -->
+<div class="relative">
+<button id="btn-notifications" class="p-2 text-on-surface-variant hover:text-on-surface hover:bg-surface-container rounded-full transition-colors relative">
+<span class="material-symbols-outlined">notifications</span>
+<span id="notif-badge" class="absolute top-2 right-2 w-2 h-2 bg-secondary rounded-full"></span>
+</button>
+<!-- Notification Dropdown -->
+<div id="dropdown-notifications" class="hidden absolute right-0 mt-2 w-80 bg-surface-container-high border border-outline-variant rounded-xl shadow-xl z-50 p-4 space-y-3">
+<div class="flex justify-between items-center border-b border-outline-variant pb-2">
+<h4 class="font-bold text-on-surface text-sm">Notificaciones de Ruta</h4>
+<button id="btn-clear-notif" class="text-xs text-primary hover:underline">Limpiar</button>
+</div>
+<div id="notif-list" class="space-y-3 max-h-60 overflow-y-auto">
+<!-- Dynamic notifications go here -->
+</div>
+</div>
+</div>
+<div class="h-8 w-px bg-outline-variant mx-2"></div>
+<button class="flex items-center gap-2 hover:bg-surface-container p-1 pr-3 rounded-full transition-colors border border-transparent hover:border-outline-variant">
+<img class="w-8 h-8 rounded-full object-cover border border-outline-variant" data-alt="A professional headshot of a corporate logistics manager in a modern, subtly lit office. The aesthetic is sophisticated corporate modern, with moody, cool-toned lighting emphasizing technical expertise and quiet authority. The lighting is low-key, professional, and crisp." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCC_V7rUVeyTu9stintKqEVJq3vLsYSacGU0ak4sDBo11tB3m5nMQ92adH9HvQzTHB7CTw6poDCSxtc2ocg4AbJJp2hT-xsmp-wM2CEji4svw7lvYjwrqRM5DbOswp2q53n45mDS2iiq7_sK2Q6yZvVzIShtUqG-pCFZJlP3SlPRyLpaY4QHQDCaNgxStEUggXDFZeAK5ljxB8vD5B-wXpATbjxh-jlZxcUcAw1K3A4JU19sqnKkH_Z6FIy_LePpik81rqzCl3prmYk"/>
+<span class="font-body-sm text-body-sm text-on-surface hidden lg:block">Admin</span>
+<span class="material-symbols-outlined text-on-surface-variant text-[20px] hidden lg:block">expand_more</span>
+</button>
+</div>
+</div>
+</header>
+
+<!-- Main Canvas -->
+<main class="flex-1 overflow-y-auto p-4 md:p-gutter flex flex-col justify-between">
+<div class="max-w-container-max mx-auto w-full space-y-lg flex-1">
+    
+    <!-- Title and Role Toggler in Admin Mode -->
+    <div id="admin-header-section" class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-lg">
+        <div>
+            <h2 class="font-headline-lg text-headline-lg text-on-surface font-bold">Gestión de Rutas y Despachos</h2>
+            <p class="text-body-sm text-on-surface-variant">Supervisión en vivo y simulación móvil del repartidor</p>
+        </div>
+        
+        <!-- Elegant Role Toggler -->
+        <div id="role-toggler-container" class="flex items-center gap-2 bg-surface-container border border-outline-variant p-1 rounded-xl">
+            <span class="text-xs font-semibold px-2 text-on-surface-variant">Simular Rol:</span>
+            <button id="btn-role-admin" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-primary text-on-primary shadow transition-all duration-200">
+                Supervisor
+            </button>
+            <button id="btn-role-repartidor" class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest transition-all duration-200">
+                Repartidor
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Grid Content -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-start">
+        
+        <!-- Left Column: Supervisor Dashboard (Only visible in Supervisor mode) -->
+        <div id="fleet-card" class="lg:col-span-6 bg-surface-container-low border border-outline-variant rounded-2xl p-6 space-y-6">
+            <div class="flex justify-between items-center">
+                <h3 class="text-headline-md font-bold text-on-surface">Monitoreo de Flota</h3>
+                <span class="px-2.5 py-1 bg-secondary-container/20 text-secondary border border-secondary/30 rounded-full text-xs font-semibold flex items-center gap-1">
+                    <span class="w-1.5 h-1.5 bg-secondary rounded-full animate-pulse"></span>
+                    En línea
+                </span>
+            </div>
+            
+            <div class="space-y-4">
+                <!-- Driver 1 -->
+                <div class="p-4 bg-surface-container rounded-xl border border-outline-variant space-y-3">
+                    <div class="flex justify-between items-center">
+                        <div class="flex items-center gap-3">
+                            <span class="material-symbols-outlined text-primary bg-primary/10 p-2 rounded-lg">directions_car</span>
+                            <div>
+                                <h4 class="font-bold text-on-surface">Carlos Ruiz (Ruta Sullana Sur)</h4>
+                                <p class="text-xs text-on-surface-variant">Camioneta Hilux Blanca - N2-402</p>
+                            </div>
+                        </div>
+                        <span id="route-progress-text" class="text-body-sm font-semibold font-numeric-data text-primary">0/2 completados</span>
+                    </div>
+                    <div class="w-full bg-surface-container-highest rounded-full h-2">
+                        <div id="route-progress-bar" class="bg-primary h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
+                    </div>
+                </div>
+                
+                <!-- Driver 2 (Static Simulation) -->
+                <div class="p-4 bg-surface-container rounded-xl border border-outline-variant opacity-75 space-y-3">
+                    <div class="flex justify-between items-center">
+                        <div class="flex items-center gap-3">
+                            <span class="material-symbols-outlined text-on-surface-variant bg-surface-container-highest p-2 rounded-lg font-bold">directions_car</span>
+                            <div>
+                                <h4 class="font-bold text-on-surface">Juan Pérez (Ruta Sullana Norte)</h4>
+                                <p class="text-xs text-on-surface-variant">Furgón Cerrado - H3-109</p>
+                            </div>
+                        </div>
+                        <span class="text-body-sm font-semibold font-numeric-data text-on-surface-variant">10/10 completados</span>
+                    </div>
+                    <div class="w-full bg-surface-container-highest rounded-full h-2">
+                        <div class="bg-secondary-container h-2 rounded-full" style="width: 100%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Simulation Controls & Info -->
+            <div class="pt-4 border-t border-outline-variant space-y-3">
+                <h4 class="font-bold text-sm text-on-surface-variant">Acciones del Demostrador</h4>
+                <div class="flex gap-2">
+                    <button id="btn-reset-route" class="flex items-center justify-center gap-2 bg-surface-container-highest hover:bg-surface-bright text-on-surface px-4 py-2 rounded-lg transition-colors text-xs font-semibold border border-outline-variant w-full">
+                        <span class="material-symbols-outlined text-sm">restart_alt</span>
+                        Reiniciar Demo de Entregas
+                    </button>
+                </div>
+                <div class="p-3 bg-primary-container/10 border border-primary-container/20 rounded-xl text-xs text-primary leading-relaxed">
+                    <strong>💡 Demo Playbook:</strong> Alterna al rol <strong>Repartidor</strong> para ver la experiencia móvil. Confirma una entrega con fío o efectivo y regresa a <strong>Supervisor</strong> para observar cómo cambian las métricas en tiempo real.
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Column: Interactive Mobile Simulator Frame -->
+        <div id="mobile-simulator-column" class="lg:col-span-6 flex justify-center w-full">
+            <div class="w-full max-w-[360px] h-[680px] border-[10px] border-surface-container-highest rounded-[3.2rem] bg-surface-container-lowest shadow-2xl overflow-hidden relative flex flex-col shrink-0">
+                <!-- Phone Status Bar -->
+                <div class="h-6 bg-surface-container-lowest text-on-surface flex justify-between items-center px-6 text-[11px] font-semibold select-none z-40">
+                    <span id="phone-clock">10:42 AM</span>
+                    <div class="flex items-center gap-1 text-[12px]">
+                        <span class="material-symbols-outlined text-[12px] font-bold">signal_cellular_4_bar</span>
+                        <span class="material-symbols-outlined text-[12px] font-bold">wifi</span>
+                        <span class="material-symbols-outlined text-[12px] font-bold">battery_5_bar</span>
+                    </div>
+                </div>
+
+                <!-- Phone Route Header -->
+                <div class="bg-surface-container border-b border-outline-variant px-4 py-3 flex justify-between items-center z-40">
+                    <div>
+                        <h4 class="font-bold text-on-surface text-sm leading-none flex items-center gap-1.5">
+                            <span class="material-symbols-outlined text-secondary text-base filled-icon">route</span>
+                            Ruta Sullana Sur
+                        </h4>
+                        <p class="text-[10px] text-on-surface-variant mt-0.5">Carlos Ruiz · Repartidor</p>
+                    </div>
+                    
+                    <!-- Reset helper inside phone for handy access -->
+                    <button id="btn-phone-reset" title="Reiniciar ruta" class="p-1.5 hover:bg-surface-container-highest text-on-surface-variant hover:text-on-surface rounded-full transition-colors">
+                        <span class="material-symbols-outlined text-sm">restart_alt</span>
+                    </button>
+                </div>
+
+                <!-- Tab filters inside Mobile -->
+                <div class="bg-surface-container flex border-b border-outline-variant/60 text-xs font-semibold z-40">
+                    <button id="tab-pendientes" class="flex-1 py-2.5 text-center text-primary border-b-2 border-primary transition-all flex items-center justify-center gap-1.5">
+                        Pendientes
+                        <span id="badge-pendientes" class="px-1.5 py-0.5 bg-primary/20 text-primary text-[10px] rounded-full">0</span>
+                    </button>
+                    <button id="tab-entregados" class="flex-1 py-2.5 text-center text-on-surface-variant hover:text-on-surface transition-all flex items-center justify-center gap-1.5">
+                        Entregados
+                        <span id="badge-entregados" class="px-1.5 py-0.5 bg-surface-container-highest text-on-surface-variant text-[10px] rounded-full">0</span>
+                    </button>
+                </div>
+
+                <!-- Scrollable Deliveries container -->
+                <div id="phone-list-container" class="flex-1 overflow-y-auto p-4 space-y-3 bg-surface-container-lowest/40 relative">
+                    <!-- Delivery list populated dynamically -->
+                </div>
+
+                <!-- Phone Confirmation Bottom-Sheet (Modal Inside Phone) -->
+                <div id="phone-confirmation-sheet" class="hidden absolute inset-0 bg-black/60 backdrop-blur-sm z-50 flex flex-col justify-end">
+                    <div class="bg-surface-container-high border-t border-outline-variant p-5 rounded-t-2xl space-y-4 animate-slide-up">
+                        <div class="flex justify-between items-center border-b border-outline-variant/60 pb-2">
+                            <div>
+                                <h5 class="font-bold text-on-surface text-sm flex items-center gap-1.5">
+                                    <span class="material-symbols-outlined text-secondary text-sm">local_shipping</span>
+                                    Confirmar Entrega
+                                </h5>
+                                <p id="sheet-client-name" class="text-xs text-on-surface-variant font-medium mt-0.5">Bodega Brasil</p>
+                            </div>
+                            <button id="btn-close-sheet" class="p-1 hover:bg-surface-container-highest rounded-full text-on-surface-variant hover:text-on-surface">
+                                <span class="material-symbols-outlined text-sm">close</span>
+                            </button>
+                        </div>
+                        <form id="form-confirm-delivery" class="space-y-3.5">
+                            <div class="grid grid-cols-2 gap-3">
+                                <div class="space-y-1">
+                                    <label class="text-[10px] font-bold text-on-surface-variant uppercase tracking-wide">Llenos Entregados</label>
+                                    <input id="sheet-qty-delivered" required min="1" class="w-full bg-surface-container-low border border-outline-variant rounded-lg p-2 text-xs font-bold text-on-surface text-center" type="number" />
+                                </div>
+                                <div class="space-y-1">
+                                    <label class="text-[10px] font-bold text-on-surface-variant uppercase tracking-wide">Vacíos Retornados</label>
+                                    <input id="sheet-qty-returned" required min="0" class="w-full bg-surface-container-low border border-outline-variant rounded-lg p-2 text-xs font-bold text-on-surface text-center" type="number" />
+                                </div>
+                            </div>
+                            
+                            <div class="space-y-1">
+                                <label class="text-[10px] font-bold text-on-surface-variant uppercase tracking-wide">Método de Pago</label>
+                                <select id="sheet-payment-method" class="w-full bg-surface-container-low border border-outline-variant rounded-lg p-2 text-xs font-bold text-on-surface">
+                                    <option value="efectivo">Efectivo (Cobro Inmediato)</option>
+                                    <option value="fio">Fío (Registrar Deuda)</option>
+                                </select>
+                            </div>
+
+                            <div class="flex gap-2 border-t border-outline-variant/60 pt-3">
+                                <button type="button" id="btn-cancel-sheet" class="flex-1 py-2 border border-outline-variant rounded-lg text-xs font-semibold hover:bg-surface-container text-on-surface">Cancelar</button>
+                                <button type="submit" class="flex-1 py-2 bg-secondary text-on-secondary font-bold rounded-lg text-xs hover:bg-emerald-600 transition-colors shadow">Confirmar</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Phone Animated Success Checkmark Overlay -->
+                <div id="phone-success-overlay" class="hidden absolute inset-0 bg-surface-container-lowest/95 z-[60] flex flex-col items-center justify-center space-y-4">
+                    <span class="material-symbols-outlined text-[72px] text-secondary animate-scale-up">check_circle</span>
+                    <div class="text-center space-y-1">
+                        <p class="font-bold text-on-surface text-base">¡Entrega Registrada!</p>
+                        <p class="text-xs text-on-surface-variant">Los datos se han sincronizado.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</main>
+
+<!-- Floating exit button for Repartidor Mode -->
+<button id="floating-exit-btn" class="hidden fixed bottom-6 right-6 bg-primary text-on-primary font-bold px-4 py-3 rounded-full flex items-center gap-2 shadow-2xl border border-primary-container hover:scale-105 transition-all duration-200 z-50 cursor-pointer text-sm">
+    <span class="material-symbols-outlined">logout</span>
+    Volver a Supervisor
+</button>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    // State references
+    let currentTab = "pendientes"; // "pendientes" or "entregados"
+    let currentRole = window.AquaState.getActiveRole() || "admin";
+    let activeDeliveryForSheet = null;
+
+    // Element references
+    const btnRoleAdmin = document.getElementById("btn-role-admin");
+    const btnRoleRepartidor = document.getElementById("btn-role-repartidor");
+    const floatingExitBtn = document.getElementById("floating-exit-btn");
+    
+    const sideNav = document.getElementById("side-nav");
+    const topNav = document.getElementById("top-nav");
+    const mainWrapper = document.getElementById("main-wrapper");
+    const adminHeader = document.getElementById("admin-header-section");
+    const fleetCard = document.getElementById("fleet-card");
+    const roleToggler = document.getElementById("role-toggler-container");
+
+    const phoneClock = document.getElementById("phone-clock");
+    const tabPendientes = document.getElementById("tab-pendientes");
+    const tabEntregados = document.getElementById("tab-entregados");
+    const badgePendientes = document.getElementById("badge-pendientes");
+    const badgeEntregados = document.getElementById("badge-entregados");
+    const phoneListContainer = document.getElementById("phone-list-container");
+
+    const sheetConfirmation = document.getElementById("phone-confirmation-sheet");
+    const sheetClientName = document.getElementById("sheet-client-name");
+    const sheetQtyDelivered = document.getElementById("sheet-qty-delivered");
+    const sheetQtyReturned = document.getElementById("sheet-qty-returned");
+    const sheetPaymentMethod = document.getElementById("sheet-payment-method");
+    const formConfirmDelivery = document.getElementById("form-confirm-delivery");
+    const btnCloseSheet = document.getElementById("btn-close-sheet");
+    const btnCancelSheet = document.getElementById("btn-cancel-sheet");
+
+    const phoneSuccessOverlay = document.getElementById("phone-success-overlay");
+
+    // Clock update helper
+    function updateClock() {
+        const now = new Date();
+        phoneClock.textContent = now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: true });
+    }
+    setInterval(updateClock, 30000);
+    updateClock();
+
+    // 1. Role Toggle Logic
+    function applyRoleView(role) {
+        currentRole = role;
+        window.AquaState.setActiveRole(role);
+
+        if (role === "repartidor") {
+            // Hide desk elements
+            sideNav.classList.add("hidden");
+            topNav.classList.add("hidden");
+            adminHeader.classList.add("hidden");
+            fleetCard.classList.add("hidden");
+            
+            // Layout adjust
+            mainWrapper.classList.remove("md:ml-[280px]", "md:w-[calc(100%-280px)]");
+            mainWrapper.classList.add("ml-0", "w-full");
+            
+            // Adjust body background color for simulated mobile experience
+            document.body.classList.add("bg-surface-container-lowest");
+            
+            // Show exit floating button
+            floatingExitBtn.classList.remove("hidden");
+        } else {
+            // Show desk elements
+            sideNav.classList.remove("hidden");
+            topNav.classList.remove("hidden");
+            adminHeader.classList.remove("hidden");
+            fleetCard.classList.remove("hidden");
+            
+            // Layout adjust
+            mainWrapper.classList.add("md:ml-[280px]", "md:w-[calc(100%-280px)]");
+            mainWrapper.classList.remove("ml-0", "w-full");
+            
+            document.body.classList.remove("bg-surface-container-lowest");
+            
+            // Hide exit floating button
+            floatingExitBtn.classList.add("hidden");
+
+            // Select Supervisor Button
+            btnRoleAdmin.className = "px-3.5 py-1.5 rounded-lg text-xs font-bold bg-primary text-on-primary shadow transition-all duration-200";
+            btnRoleRepartidor.className = "px-3.5 py-1.5 rounded-lg text-xs font-bold text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest transition-all duration-200";
+        }
+    }
+
+    btnRoleAdmin.addEventListener("click", () => applyRoleView("admin"));
+    btnRoleRepartidor.addEventListener("click", () => applyRoleView("repartidor"));
+    floatingExitBtn.addEventListener("click", () => applyRoleView("admin"));
+
+    // Apply starting view
+    applyRoleView(currentRole);
+
+    // 2. Tabs Interaction
+    tabPendientes.addEventListener("click", () => {
+        currentTab = "pendientes";
+        tabPendientes.className = "flex-1 py-2.5 text-center text-primary border-b-2 border-primary transition-all flex items-center justify-center gap-1.5";
+        tabEntregados.className = "flex-1 py-2.5 text-center text-on-surface-variant hover:text-on-surface transition-all flex items-center justify-center gap-1.5";
+        renderDeliveries();
+    });
+
+    tabEntregados.addEventListener("click", () => {
+        currentTab = "entregados";
+        tabEntregados.className = "flex-1 py-2.5 text-center text-primary border-b-2 border-primary transition-all flex items-center justify-center gap-1.5";
+        tabPendientes.className = "flex-1 py-2.5 text-center text-on-surface-variant hover:text-on-surface transition-all flex items-center justify-center gap-1.5";
+        renderDeliveries();
+    });
+
+    // 3. Render Deliveries in Phone
+    function renderDeliveries() {
+        const deliveries = window.AquaState.getDeliveries();
+        
+        const pendingList = deliveries.filter(d => d.estado === "pendiente");
+        const completedList = deliveries.filter(d => d.estado === "entregado" || d.estado === "deuda");
+
+        // Set Badges
+        badgePendientes.textContent = pendingList.length;
+        badgeEntregados.textContent = completedList.length;
+
+        // Render Supervisor progress metrics
+        const totalCount = deliveries.length;
+        const compCount = completedList.length;
+        document.getElementById("route-progress-text").textContent = `${compCount}/${totalCount} completados`;
+        const percentage = totalCount > 0 ? (compCount / totalCount) * 100 : 0;
+        document.getElementById("route-progress-bar").style.width = `${percentage}%`;
+
+        // Render mobile list
+        const activeList = currentTab === "pendientes" ? pendingList : completedList;
+        phoneListContainer.innerHTML = "";
+
+        if (activeList.length === 0) {
+            phoneListContainer.innerHTML = `
+                <div class="flex flex-col items-center justify-center py-16 text-center space-y-2">
+                    <span class="material-symbols-outlined text-[48px] text-on-surface-variant/40">task_alt</span>
+                    <p class="text-xs font-semibold text-on-surface-variant">No hay despachos en esta sección</p>
+                </div>
+            `;
+            return;
+        }
+
+        activeList.forEach(d => {
+            const card = document.createElement("div");
+            card.className = "bg-surface-container-low border border-outline-variant p-4 rounded-xl space-y-3 shadow-sm";
+
+            if (currentTab === "pendientes") {
+                card.innerHTML = `
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h5 class="font-bold text-on-surface text-sm">${d.name}</h5>
+                            <p class="text-[10px] text-on-surface-variant flex items-center gap-0.5 mt-0.5">
+                                <span class="material-symbols-outlined text-[12px]">location_on</span>
+                                ${d.address}
+                            </p>
+                        </div>
+                        <span class="text-xs text-primary font-bold font-numeric-data">S/ ${(d.price * d.bidones).toFixed(2)}</span>
+                    </div>
+                    <div class="flex items-center justify-between text-[11px] pt-1">
+                        <span class="px-2 py-0.5 bg-primary/10 text-primary border border-primary/20 rounded font-medium flex items-center gap-1">
+                            <span class="material-symbols-outlined text-xs">water_drop</span>
+                            ${d.bidones} Bidones
+                        </span>
+                        <span class="text-on-surface-variant font-medium">S/ ${d.price.toFixed(2)} c/u</span>
+                    </div>
+                    <button class="w-full py-2 bg-secondary text-on-secondary hover:bg-emerald-400 font-bold rounded-lg text-xs transition-colors btn-action-confirm" data-name="${d.name}">
+                        Confirmar Entrega
+                    </button>
+                `;
+            } else {
+                const isFio = d.paymentMethod === "Fío" || d.estado === "deuda";
+                const badgePay = isFio 
+                    ? `<span class="px-2 py-0.5 bg-rose-500/10 text-rose-400 border border-rose-500/20 rounded text-[10px] font-semibold">Fío (Crédito)</span>`
+                    : `<span class="px-2 py-0.5 bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 rounded text-[10px] font-semibold">Efectivo</span>`;
+
+                card.innerHTML = `
+                    <div class="flex justify-between items-start opacity-85">
+                        <div>
+                            <h5 class="font-bold text-on-surface text-sm flex items-center gap-1">
+                                ${d.name}
+                                <span class="material-symbols-outlined text-emerald-400 text-sm font-bold">check_circle</span>
+                            </h5>
+                            <p class="text-[10px] text-on-surface-variant flex items-center gap-0.5 mt-0.5">
+                                <span class="material-symbols-outlined text-[12px]">location_on</span>
+                                ${d.address}
+                            </p>
+                        </div>
+                        <div class="text-right">
+                            <span class="text-xs text-on-surface-variant font-bold font-numeric-data">S/ ${((d.deliveredQty || d.bidones) * d.price).toFixed(2)}</span>
+                            <div class="text-[9px] text-on-surface-variant font-numeric-data mt-0.5">${d.deliveredQty || d.bidones} llenos / ${d.returnedQty || 0} vacíos</div>
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-center border-t border-outline-variant/30 pt-2 text-[10px]">
+                        ${badgePay}
+                        <span class="text-on-surface-variant italic">Entregado</span>
+                    </div>
+                `;
+            }
+            phoneListContainer.appendChild(card);
+        });
+
+        // Attach confirmation triggers
+        document.querySelectorAll(".btn-action-confirm").forEach(btn => {
+            btn.addEventListener("click", function() {
+                const name = this.getAttribute("data-name");
+                const deliveryObj = deliveries.find(item => item.name === name);
+                if (deliveryObj) {
+                    openConfirmationSheet(deliveryObj);
+                }
+            });
+        });
+    }
+
+    // 4. Open/Close Bottom Sheet
+    function openConfirmationSheet(delivery) {
+        activeDeliveryForSheet = delivery;
+        sheetClientName.textContent = delivery.name;
+        sheetQtyDelivered.value = delivery.bidones;
+        sheetQtyReturned.value = delivery.bidones; // Suggest 1:1 empty return by default
+        sheetPaymentMethod.value = "efectivo"; // Default cash
+        sheetConfirmation.classList.remove("hidden");
+    }
+
+    function closeConfirmationSheet() {
+        sheetConfirmation.classList.add("hidden");
+        activeDeliveryForSheet = null;
+    }
+
+    [btnCloseSheet, btnCancelSheet].forEach(b => b.addEventListener("click", closeConfirmationSheet));
+
+    // 5. Submit Delivery Confirmation
+    formConfirmDelivery.addEventListener("submit", function(e) {
+        e.preventDefault();
+        if (!activeDeliveryForSheet) return;
+
+        const d = activeDeliveryForSheet;
+        const qtyDel = parseInt(sheetQtyDelivered.value) || 0;
+        const qtyRet = parseInt(sheetQtyReturned.value) || 0;
+        const payMethod = sheetPaymentMethod.value;
+        const isFio = payMethod === "fio";
+        const unitPrice = d.price || 5.00;
+        const costAmt = qtyDel * unitPrice;
+
+        // Close form sheet
+        closeConfirmationSheet();
+
+        // Show animated checkmark screen
+        phoneSuccessOverlay.classList.remove("hidden");
+
+        setTimeout(() => {
+            // Hide animated checkmark screen
+            phoneSuccessOverlay.classList.add("hidden");
+
+            // Apply updates to the database
+            const clients = window.AquaState.getClients();
+            let client = clients.find(c => c.nombre === d.name || c.nombre.startsWith(d.name) || d.name.startsWith(c.nombre));
+
+            if (!client) {
+                // If the client doesn't exist, create it dynamically
+                client = {
+                    id: clients.length > 0 ? Math.max(...clients.map(c => c.id)) + 1 : 1,
+                    nombre: d.name,
+                    direccion: d.address || "Dirección Sullana",
+                    precio: unitPrice,
+                    stock: 0,
+                    deuda: 0,
+                    celular: "9" + Math.floor(10000000 + Math.random() * 90000000)
+                };
+                clients.push(client);
+                window.AquaState.saveClients(clients);
+            }
+
+            // Update client parameters (prestados/deuda)
+            client.stock = (parseInt(client.stock) || 0) + qtyDel - qtyRet;
+            if (isFio) {
+                client.deuda = (parseFloat(client.deuda) || 0) + costAmt;
+            }
+            window.AquaState.updateClient(client);
+
+            // Record transaction
+            window.AquaState.addTransaction(client.id, {
+                fecha: "Hoy, " + new Date().toLocaleTimeString('es-PE', { hour: '2-digit', minute: '2-digit' }),
+                accion: "Entrega",
+                detalle: `Dejó ${qtyDel} llenos, recibió ${qtyRet} vacíos. (${isFio ? 'Fío' : 'Efectivo'})`,
+                monto: costAmt,
+                tipoMonto: isFio ? "Deuda" : "Ingreso",
+                envases: `${qtyDel >= qtyRet ? '+' : ''}${qtyDel - qtyRet} Bidones prestados`,
+                tipoEnvases: (qtyDel > qtyRet) ? "danger" : (qtyDel < qtyRet ? "success" : "normal")
+            });
+
+            // Update global balance if paid cash
+            if (!isFio) {
+                let baseIncome = parseFloat(localStorage.getItem("aquasaas_income_base")) || 845.00;
+                baseIncome += costAmt;
+                localStorage.setItem("aquasaas_income_base", baseIncome.toString());
+            }
+
+            // Sync delivery item state
+            const deliveries = window.AquaState.getDeliveries();
+            const activeDel = deliveries.find(item => item.name === d.name);
+            if (activeDel) {
+                activeDel.estado = "entregado";
+                activeDel.deliveredQty = qtyDel;
+                activeDel.returnedQty = qtyRet;
+                activeDel.paymentMethod = isFio ? "Fío" : "Efectivo";
+                window.AquaState.saveDeliveries(deliveries);
+            }
+
+            // Add dynamic notification
+            window.AquaState.addNotification({
+                text: `Carlos Ruiz completó entrega en ${d.name}: ${qtyDel} llenos, ${qtyRet} vacíos (${isFio ? 'Fío: S/' + costAmt.toFixed(2) : 'Cobrado: S/' + costAmt.toFixed(2)})`,
+                time: "Hace unos instantes"
+            });
+
+            renderDeliveries();
+        }, 1200);
+    });
+
+    // 6. Reset Route Actions
+    function resetRoute() {
+        const deliveries = window.AquaState.getDeliveries().map(item => {
+            item.estado = "pendiente";
+            delete item.deliveredQty;
+            delete item.returnedQty;
+            delete item.paymentMethod;
+            return item;
+        });
+        window.AquaState.saveDeliveries(deliveries);
+
+        // Reset Franciso Pizarro stock/deuda
+        const clients = window.AquaState.getClients().map(c => {
+            if (c.id === 4) {
+                c.stock = 0;
+                c.deuda = 0;
+            }
+            if (c.id === 5) {
+                c.stock = 4;
+                c.deuda = 15.00;
+            }
+            return c;
+        });
+        window.AquaState.saveClients(clients);
+
+        localStorage.setItem("aquasaas_income_base", "845.00");
+
+        window.AquaState.addNotification({
+            text: "Ruta Sullana Sur reiniciada para demostración",
+            time: "Hace unos instantes"
+        });
+
+        renderDeliveries();
+        alert("Ruta reiniciada con éxito para la demostración.");
+    }
+
+    document.getElementById("btn-reset-route").addEventListener("click", resetRoute);
+    document.getElementById("btn-phone-reset").addEventListener("click", resetRoute);
+
+    // 7. Notifications Dropdown
+    const btnNotif = document.getElementById("btn-notifications");
+    const dropdownNotif = document.getElementById("dropdown-notifications");
+    const notifList = document.getElementById("notif-list");
+    const notifBadge = document.getElementById("notif-badge");
+    const btnClearNotif = document.getElementById("btn-clear-notif");
+
+    if (btnNotif && dropdownNotif) {
+        btnNotif.addEventListener("click", function(e) {
+            e.stopPropagation();
+            dropdownNotif.classList.toggle("hidden");
+        });
+
+        document.addEventListener("click", function() {
+            dropdownNotif.classList.add("hidden");
+        });
+
+        dropdownNotif.addEventListener("click", function(e) {
+            e.stopPropagation();
+        });
+    }
+
+    function renderNotifications() {
+        const list = window.AquaState.getNotifications();
+        if (notifBadge) {
+            notifBadge.style.display = list.length > 0 ? "block" : "none";
+        }
+        if (notifList) {
+            if (list.length === 0) {
+                notifList.innerHTML = `<p class="text-xs text-on-surface-variant text-center py-4">No hay notificaciones nuevas</p>`;
+            } else {
+                notifList.innerHTML = list.map(n => `
+                    <div class="p-2.5 bg-surface-container rounded-lg border border-outline-variant/30 space-y-1">
+                        <p class="text-xs text-on-surface font-medium">${n.text}</p>
+                        <p class="text-[10px] text-on-surface-variant text-right">${n.time}</p>
+                    </div>
+                `).join('');
+            }
+        }
+    }
+
+    if (btnClearNotif) {
+        btnClearNotif.addEventListener("click", function() {
+            localStorage.setItem("aquasaas_notifications", JSON.stringify([]));
+            renderNotifications();
+        });
+    }
+
+    // Init Call
+    renderDeliveries();
+    renderNotifications();
+
+    window.addEventListener('aquasaas_notification_added', function() {
+        renderNotifications();
+        renderDeliveries();
+    });
+});
+</script>
+</body></html>
