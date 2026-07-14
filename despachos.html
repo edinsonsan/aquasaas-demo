@@ -3,7 +3,7 @@
 <html class="dark" lang="es"><head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>AquaSaas - Resumen Operativo</title>
+<title>Norteñita - Resumen Operativo</title>
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
 <script id="tailwind-config">
         tailwind.config = {
@@ -139,8 +139,8 @@
 <span class="material-symbols-outlined text-on-primary-container">water_drop</span>
 </div>
 <div>
-<h1 class="font-headline-md text-headline-md font-bold text-primary tracking-tight">AquaSaas</h1>
-<p class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider">Water Infrastructure</p>
+<h1 class="font-headline-md text-headline-md font-bold text-primary tracking-tight">Norteñita</h1>
+<p class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider">Aguas de Mesa</p>
 </div>
 </div>
 <!-- Navigation Links -->
@@ -228,15 +228,18 @@
             <p class="text-body-sm text-on-surface-variant">Supervisión en vivo y simulación móvil del repartidor</p>
         </div>
         
-        <!-- Elegant Role Toggler -->
-        <div id="role-toggler-container" class="flex items-center gap-2 bg-surface-container border border-outline-variant p-1 rounded-xl">
-            <span class="text-xs font-semibold px-2 text-on-surface-variant">Simular Rol:</span>
-            <button id="btn-role-admin" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-primary text-on-primary shadow transition-all duration-200">
-                Supervisor
-            </button>
-            <button id="btn-role-repartidor" class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest transition-all duration-200">
-                Repartidor
-            </button>
+        <div class="flex items-center gap-4">
+            <button id="btn-open-assign-modal" class="flex items-center gap-2 bg-primary-container hover:bg-primary text-on-primary-container px-4 py-2 rounded-lg transition-colors font-medium text-sm"><span class="material-symbols-outlined text-sm">route</span>Asignar Ruta</button>
+            <!-- Elegant Role Toggler -->
+            <div id="role-toggler-container" class="flex items-center gap-2 bg-surface-container border border-outline-variant p-1 rounded-xl">
+                <span class="text-xs font-semibold px-2 text-on-surface-variant">Simular Rol:</span>
+                <button id="btn-role-admin" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-primary text-on-primary shadow transition-all duration-200">
+                    Supervisor
+                </button>
+                <button id="btn-role-repartidor" class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest transition-all duration-200">
+                    Repartidor
+                </button>
+            </div>
         </div>
     </div>
 
@@ -405,6 +408,42 @@
         </div>
     </div>
 </div>
+
+<!-- Modal: Asignar Nueva Ruta -->
+<div id="assign-route-modal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 hidden flex items-center justify-center">
+    <div class="bg-surface-container-high border border-outline-variant rounded-2xl p-6 w-full max-w-md shadow-2xl">
+        <!-- Modal Header -->
+        <div class="flex justify-between items-center border-b border-outline-variant pb-3 mb-4">
+            <h3 class="font-headline-md text-headline-md font-bold text-on-surface">Asignar Nueva Ruta</h3>
+            <button id="btn-close-assign-modal" class="p-1 hover:bg-surface-container-highest rounded-full text-on-surface-variant hover:text-on-surface">
+                <span class="material-symbols-outlined text-sm">close</span>
+            </button>
+        </div>
+        <!-- Modal Form -->
+        <form id="form-assign-route" class="space-y-4">
+            <div class="space-y-2">
+                <label for="select-driver" class="text-xs font-bold text-on-surface-variant uppercase tracking-wide">Seleccionar Repartidor</label>
+                <select id="select-driver" required class="w-full bg-surface-container border border-outline-variant rounded-lg p-2.5 text-sm font-semibold text-on-surface focus:outline-none focus:border-primary">
+                    <option value="carlos">Carlos Ruiz</option>
+                    <option value="juan">Juan Pérez</option>
+                </select>
+            </div>
+            <div class="space-y-2">
+                <label for="select-zone" class="text-xs font-bold text-on-surface-variant uppercase tracking-wide">Seleccionar Zona/Clientes</label>
+                <select id="select-zone" required class="w-full bg-surface-container border border-outline-variant rounded-lg p-2.5 text-sm font-semibold text-on-surface focus:outline-none focus:border-primary">
+                    <option value="sur">Sullana Sur</option>
+                    <option value="centro">Sullana Centro</option>
+                    <option value="norte">Sullana Norte</option>
+                </select>
+            </div>
+            <!-- Modal Actions -->
+            <div class="flex gap-3 border-t border-outline-variant pt-4 mt-6">
+                <button type="button" id="btn-cancel-assign-modal" class="flex-1 py-2.5 border border-outline-variant rounded-lg text-sm font-semibold hover:bg-surface-container text-on-surface">Cancelar</button>
+                <button type="submit" class="flex-1 py-2.5 bg-primary text-on-primary font-bold rounded-lg text-sm hover:bg-primary/95 transition-colors shadow">Asignar</button>
+            </div>
+        </form>
+    </div>
+</div>
 </main>
 
 <!-- Floating exit button for Repartidor Mode -->
@@ -465,6 +504,7 @@ document.addEventListener("DOMContentLoaded", function() {
 
         if (role === "repartidor") {
             // Hide desk elements
+            sideNav.classList.remove("md:flex");
             sideNav.classList.add("hidden");
             topNav.classList.add("hidden");
             adminHeader.classList.add("hidden");
@@ -481,6 +521,7 @@ document.addEventListener("DOMContentLoaded", function() {
             floatingExitBtn.classList.remove("hidden");
         } else {
             // Show desk elements
+            sideNav.classList.add("md:flex");
             sideNav.classList.remove("hidden");
             topNav.classList.remove("hidden");
             adminHeader.classList.remove("hidden");
@@ -826,6 +867,41 @@ document.addEventListener("DOMContentLoaded", function() {
         renderNotifications();
         renderDeliveries();
     });
+
+    // Modal Assign Route Logic
+    const btnOpenAssignModal = document.getElementById("btn-open-assign-modal");
+    const assignRouteModal = document.getElementById("assign-route-modal");
+    const btnCloseAssignModal = document.getElementById("btn-close-assign-modal");
+    const btnCancelAssignModal = document.getElementById("btn-cancel-assign-modal");
+    const formAssignRoute = document.getElementById("form-assign-route");
+
+    function openAssignModal() {
+        assignRouteModal.classList.remove("hidden");
+    }
+
+    function closeAssignModal() {
+        assignRouteModal.classList.add("hidden");
+    }
+
+    if (btnOpenAssignModal && assignRouteModal) {
+        btnOpenAssignModal.addEventListener("click", openAssignModal);
+    }
+
+    if (btnCloseAssignModal) {
+        btnCloseAssignModal.addEventListener("click", closeAssignModal);
+    }
+
+    if (btnCancelAssignModal) {
+        btnCancelAssignModal.addEventListener("click", closeAssignModal);
+    }
+
+    if (formAssignRoute) {
+        formAssignRoute.addEventListener("submit", function(e) {
+            e.preventDefault();
+            closeAssignModal();
+            alert("Simulación: Ruta asignada y notificada al repartidor exitosamente.");
+        });
+    }
 });
 </script>
 </body></html>
